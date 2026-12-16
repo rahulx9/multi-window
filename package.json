@@ -1,0 +1,25 @@
+{
+  "name": "multi-window",
+  "version": "1.0.0",
+  "description": "Multi-window m x n full-screen Chrome tab grid & freeform browser for macOS",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/layout.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rahulx9/multi-window.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/rahulx9/multi-window/issues"
+  },
+  "homepage": "https://github.com/rahulx9/multi-window#readme",
+  "devDependencies": {
+    "electron": "^45.7.0"
+  }
+}

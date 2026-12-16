@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-Window Browser</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="is-fullscreen">
+    <header id="toolbar" class="toolbar">
+      <div class="toolbar-group">
+        <span class="app-brand">
+          <svg class="brand-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1.4" fill="currentColor" opacity="0.95" />
+            <rect x="9" y="1.5" width="5.5" height="5.5" rx="1.4" fill="currentColor" opacity="0.65" />
+            <rect x="1.5" y="9" width="5.5" height="5.5" rx="1.4" fill="currentColor" opacity="0.65" />
+            <rect x="9" y="9" width="5.5" height="5.5" rx="1.4" fill="currentColor" opacity="0.95" />
+          </svg>
+          MultiWindow
+        </span>
+        <div class="segmented" role="group" aria-label="Layout mode">
+          <button id="mode-grid-btn" class="seg-btn active" data-mode="grid" title="m × n Resizable Grid">
+            Grid
+          </button>
+          <button id="mode-free-btn" class="seg-btn" data-mode="freeform" title="Freeform Drag &amp; Resize">
+            Freeform
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar-group presets-group">
+        <button class="preset-btn" data-rows="1" data-cols="2">1×2</button>
+        <button class="preset-btn" data-rows="2" data-cols="1">2×1</button>
+        <button class="preset-btn active" data-rows="2" data-cols="2">2×2</button>
+        <button class="preset-btn" data-rows="2" data-cols="3">2×3</button>
+        <button class="preset-btn" data-rows="3" data-cols="3">3×3</button>
+        <button class="preset-btn" data-rows="4" data-cols="4">4×4</button>
+
+        <div class="custom-grid-picker" title="Custom m × n grid">
+          <input id="rows-input" type="number" min="1" max="8" value="2" aria-label="Rows (m)" />
+          <span class="grid-x">×</span>
+          <input id="cols-input" type="number" min="1" max="8" value="2" aria-label="Columns (n)" />
+          <button id="apply-grid-btn" class="action-btn">Apply</button>
+        </div>
+      </div>
+
+      <div class="toolbar-group">
+        <button id="add-pane-btn" class="action-btn" title="Add Pane (Cmd+T)">+ Pane</button>
+        <button id="equalize-btn" class="action-btn" title="Reset Equal Sizes / Tile m×n">
+          Equalize
+        </button>
+        <button
+          id="auto-hide-bars-btn"
+          class="action-btn active"
+          title="Auto-Hide Pane Address Bars (Cmd+Shift+A)"
+        >
+          Auto-Hide Bars
+        </button>
+        <button id="fullscreen-btn" class="action-btn" title="Toggle Full Screen (Cmd+Ctrl+F)">
+          Full Screen
+        </button>
+        <button id="hide-toolbar-btn" class="icon-btn" title="Hide Top Config (Cmd+Shift+B)" aria-label="Hide Top Config">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+            <path d="M4 10L8 6L12 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="top-edge-trigger" class="top-edge-trigger"></div>
+    <button id="reveal-toolbar-btn" class="reveal-toolbar-pill" title="Show Config Bar (Cmd+Shift+B)">
+      <svg width="11" height="11" viewBox="0 0 16 16" fill="none" style="vertical-align:-1px;margin-right:4px;">
+        <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Show Config
+    </button>
+
+    <main id="workspace" class="workspace">
+      <div id="panes-layer" class="panes-layer"></div>
+      <div id="gutters-layer" class="gutters-layer"></div>
+      <div id="drag-shield" class="drag-shield hidden"></div>
+    </main>
+
+    <script src="layoutEngine.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
